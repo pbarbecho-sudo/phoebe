@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://tools.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <View
+        android:id="@+id/rolesHeaderBg"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@drawable/roles_header"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvScreenTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:text="ROLES MANAGEMENT"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TableLayout
+        android:id="@+id/tableLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
+        android:stretchColumns="0,1,2"
+        app:layout_constraintTop_toBottomOf="@id/rolesHeaderBg">
+
+        <TableRow
+            android:background="@drawable/table_header"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Role Name"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:gravity="start|center_vertical" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ueers\nAssigned"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Permissions"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:gravity="center" />
+
+            <View android:layout_width="60dp" android:layout_height="0dp"/>
+        </TableRow>
+
+        <TableRow android:paddingTop="16dp" android:paddingBottom="16dp" android:gravity="center_vertical">
+            <TextView android:text="Admin" android:textColor="#000000" android:textSize="16sp" android:gravity="start" />
+            <TextView android:text="4" android:textColor="#000000" android:textSize="16sp" android:gravity="center" />
+            <TextView android:text="Full" android:textColor="#000000" android:textSize="16sp" android:gravity="center" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="#000000"/>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_delete" app:tint="#000000"/>
+            </LinearLayout>
+        </TableRow>
+        <View android:layout_height="1dp" android:background="#E0E0E0" />
+
+        <TableRow android:paddingTop="16dp" android:paddingBottom="16dp" android:gravity="center_vertical">
+            <TextView android:text="Manager" android:textColor="#000000" android:textSize="16sp" android:gravity="start" />
+            <TextView android:text="8" android:textColor="#000000" android:textSize="16sp" android:gravity="center" />
+            <TextView android:text="Stock" android:textColor="#000000" android:textSize="16sp" android:gravity="center" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="#000000"/>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_delete" app:tint="#000000"/>
+            </LinearLayout>
+        </TableRow>
+        <View android:layout_height="1dp" android:background="#E0E0E0" />
+
+        <TableRow android:paddingTop="16dp" android:paddingBottom="16dp" android:gravity="center_vertical">
+            <TextView android:text="Warehouse" android:textColor="#000000" android:textSize="16sp" android:gravity="start" />
+            <TextView android:text="15" android:textColor="#000000" android:textSize="16sp" android:gravity="center" />
+            <TextView android:text="Scan" android:textColor="#000000" android:textSize="16sp" android:gravity="center" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="#000000"/>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_delete" app:tint="#000000"/>
+            </LinearLayout>
+        </TableRow>
+        <View android:layout_height="1dp" android:background="#E0E0E0" />
+
+    </TableLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCreateRole"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
+        android:background="@android:color/black"
+        android:text="+ CREATE NEW ROLE"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:elevation="8dp"
+        app:menu="@menu/bottom_nav_menu"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
